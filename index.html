@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>金字塔表达训练 MVP</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>金字塔表达训练（MVP）</h1>
+      <p>每日阅读 + 语音总结 + AI对照，提升结构化表达能力。</p>
+      <p id="server-state" class="muted"></p>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>1) 内容方向选择</h2>
+        <div id="category-filters" class="chips"></div>
+        <p class="muted">你可以把 RSS 链接一次粘贴多个（按回车/逗号/分号分隔）。</p>
+        <div class="rss-box">
+          <textarea id="rss-input" rows="3" placeholder="例如：https://example.com/rss.xml"></textarea>
+          <button id="add-rss-btn">添加 RSS</button>
+        </div>
+        <ul id="rss-list"></ul>
+      </section>
+
+      <section class="card">
+        <div class="row between">
+          <h2>2) 今日推荐内容</h2>
+          <div class="row">
+            <button id="refresh-btn">刷新今日内容</button>
+            <button id="load-rss-btn">从 RSS 拉取一条</button>
+          </div>
+        </div>
+        <article id="daily-content" class="content-box"></article>
+        <div class="row">
+          <button id="favorite-btn">收藏/取消收藏</button>
+          <span id="favorite-state" class="muted"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>3) 语音输入总结</h2>
+        <div class="row">
+          <button id="voice-btn">🎤 开始/停止语音输入</button>
+          <span id="voice-status" class="muted">未开始</span>
+        </div>
+        <textarea id="summary-input" rows="6" placeholder="你也可以手动输入总结"></textarea>
+        <button id="analyze-btn">生成三组结果</button>
+      </section>
+
+      <section class="card">
+        <h2>4) 三组结果对照页</h2>
+        <div class="tabs">
+          <button class="tab active" data-target="raw-panel">原始语音输入</button>
+          <button class="tab" data-target="optimized-panel">AI优化后表达</button>
+          <button class="tab" data-target="ai-panel">AI直接总结全文</button>
+        </div>
+        <div id="raw-panel" class="panel active"></div>
+        <div id="optimized-panel" class="panel"></div>
+        <div id="ai-panel" class="panel"></div>
+      </section>
+
+      <section class="card">
+        <h2>5) 我的收藏</h2>
+        <ul id="favorites-list"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
